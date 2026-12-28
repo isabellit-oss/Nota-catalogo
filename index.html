@@ -82,6 +82,11 @@ header.top{padding-bottom:8px}
 .info{padding:11px 12px 13px; display:flex; flex-direction:column; gap:4px; flex:1}
 .brand{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
 .name{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.25; font-weight:400}
+.tags{display:flex; gap:5px; flex-wrap:wrap; margin-top:2px}
+.tag-pill{font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); background:#FDFBF9; white-space:nowrap}
+.tag-pill.ella{color:#8C5A4E; border-color:#EBD3CB; background:#FBF1EE}
+.tag-pill.el{color:#4F5F6B; border-color:#D3DEE4; background:#F1F6F8}
+.tag-pill.noche{color:#5B4A6B; border-color:#DCD2E6; background:#F6F2FA}
 .price-row{margin-top:auto; padding-top:8px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
 .price{font-weight:600; font-size:14.5px}
 .price.antes{font-weight:400; font-size:12px; color:var(--ink-soft); text-decoration:line-through}
@@ -114,6 +119,14 @@ header.top{padding-bottom:8px}
 .sheet-brand{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
 .sheet-name{font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:24px; line-height:1.15; margin:6px 0 10px}
 .sheet-desc{color:var(--ink-soft); font-size:14px; margin:0 0 16px}
+.notas{display:flex; flex-direction:column; gap:8px; margin:0 0 16px}
+.nota{display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 13px}
+.nota .punto{flex:none; width:9px; height:9px; border-radius:999px; margin-top:5px}
+.nota .nivel{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:2px}
+.nota .valor{font-size:13.5px; line-height:1.35}
+.nota.s .punto{background:#E0A458}
+.nota.c .punto{background:#D8A79A}
+.nota.f .punto{background:#8C7A6B}
 .variants{display:flex; flex-direction:column; gap:8px; margin:0 0 16px}
 .variant{
   display:flex; justify-content:space-between; align-items:center; gap:10px;
@@ -152,6 +165,7 @@ footer p{margin:4px 0}
       <input id="q" type="search" placeholder="Buscar perfume o marca…" aria-label="Buscar perfume o marca" autocomplete="off">
     </label>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por marca"></div>
+    <div class="chips" id="chipsTipo" role="group" aria-label="Filtrar por tipo"></div>
   </div>
 </div>
 
@@ -177,6 +191,7 @@ footer p{margin:4px 0}
       <div class="sheet-brand" id="sheetBrand"></div>
       <h2 class="sheet-name" id="sheetName"></h2>
       <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="notas" id="notas"></div>
       <div class="variants" id="variants"></div>
       <p class="sheet-price" id="sheetPrice"></p>
       <a class="pedir" id="pedir" href="#" rel="noopener">Pedir por WhatsApp</a>
@@ -199,43 +214,43 @@ const WHATSAPP = "573508352671"; // ← CAMBIA AQUÍ TU NÚMERO
    variantes: opcional [{nombre, precio}, …] (si la tiene, manda sobre precio).
    ══════════════════════════════════════════════════════════════ */
 const PRODUCTOS = [
-  {id:1,  nombre:"Gucci Bloom",                  marca:"Gucci",                img:"p1_sq.jpg",  precio:80000},
-  {id:2,  nombre:"Badee Al Oud Noble Blush",     marca:"Lattafa",              img:"p2_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:140000}]},
-  {id:3,  nombre:"Hayaati Florence",             marca:"Lattafa",              img:"p3_sq.jpg",  precio:100000},
-  {id:4,  nombre:"Haya",                         marca:"Lattafa",              img:"p4_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
-  {id:5,  nombre:"Sweet Tooth",                  marca:"Sabrina Carpenter",    img:"p5_sq.jpg",  precio:120000},
-  {id:6,  nombre:"Vulcan",                       marca:"French Avenue",        img:"p6_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
-  {id:7,  nombre:"Eclaire Pistache",             marca:"Lattafa",              img:"p7_sq.jpg",  precio:120000},
-  {id:8,  nombre:"Bleeker Street",               marca:"Bond No. 9",           img:"p8_sq.jpg",  precio:180000},
-  {id:9,  nombre:"Ariana Grande",                marca:"Ariana Grande",        img:"p9_sq.jpg",  precio:90000},
-  {id:10, nombre:"Le Male",                      marca:"Jean Paul Gaultier",   img:"p10_sq.jpg", precio:95000},
-  {id:11, nombre:"L'Eau d'Issey Pour Homme",     marca:"Issey Miyake",         img:"p11_sq.jpg", precio:85000},
-  {id:12, nombre:"Invictus",                     marca:"Paco Rabanne",         img:"p12_sq.jpg", precio:80000},
-  {id:13, nombre:"9pm Night Out",                marca:"Afnan",                img:"p13_sq.jpg", precio:85000, variantes:[{nombre:"Caja normal", precio:85000},{nombre:"Caja de lujo", precio:150000}]},
-  {id:14, nombre:"Asad",                         marca:"Lattafa",              img:"p14_sq.jpg", precio:90000},
-  {id:15, nombre:"Mallow Madness Give Me Gourmand", marca:"Lattafa",            img:"p15_sq.jpg", precio:140000},
-  {id:16, nombre:"Haya (edición rosa)",          marca:"Lattafa",              img:"p16_sq.jpg", precio:90000},
-  {id:17, nombre:"Donna Born in Roma Intense",   marca:"Valentino",            img:"p17_sq.jpg", precio:140000},
-  {id:18, nombre:"Me Espresso",                  marca:"Sabrina Carpenter",    img:"p18_sq.jpg", precio:120000},
-  {id:19, nombre:"Berry On Top",                 marca:"Give Me Gourmand",     img:"p19_sq.jpg", precio:120000},
-  {id:20, nombre:"Cookie Crave",                 marca:"Give Me Gourmand",     img:"p20_sq.jpg", precio:120000},
-  {id:21, nombre:"Vanilla Freak",                marca:"Give Me Gourmand",     img:"p21_sq.jpg", precio:120000},
-  {id:22, nombre:"Whipped Pleasure",             marca:"Give Me Gourmand",     img:"p22_sq.jpg", precio:120000},
-  {id:23, nombre:"Choco Overdose",               marca:"Give Me Gourmand",     img:"p23_sq.jpg", precio:120000},
-  {id:25, nombre:"Island Breeze",                marca:"Armaf",                img:"p25_sq.jpg", precio:140000},
-  {id:26, nombre:"Island Bliss",                 marca:"Armaf",                img:"p26_sq.jpg", precio:140000},
-  {id:27, nombre:"Yum Yum",                      marca:"Armaf",                img:"p27_sq.jpg", precio:140000},
-  {id:28, nombre:"Marshmallow Blush",            marca:"Paris Corner",         img:"p28_sq.jpg", precio:140000},
-  {id:29, nombre:"Bon Bon",                      marca:"Armaf",                img:"p29_sq.jpg", precio:140000},
-  {id:30, nombre:"Odyssey Homme White Edition",  marca:"Armaf",                img:"p30_sq.jpg", precio:95000},
-  {id:31, nombre:"Odyssey Homme",                marca:"Armaf",                img:"p31_sq.jpg", precio:95000},
-  {id:32, nombre:"Odyssey Mandarin Sky",         marca:"Armaf",                img:"p32_sq.jpg", precio:95000},
-  {id:33, nombre:"Odyssey Go Mango",             marca:"Armaf",                img:"p33_sq.jpg", precio:95000},
-  {id:34, nombre:"Odyssey Candee",               marca:"Armaf",                img:"p34_sq.jpg", precio:95000},
-  {id:35, nombre:"Odyssey Mandarin Sky Elixir",  marca:"Armaf",                img:"p35_sq.jpg", precio:95000},
-  {id:36, nombre:"Odyssey Mandarin Sky Vintage", marca:"Armaf",                img:"p36_sq.jpg", precio:95000},
-  {id:37, nombre:"Odyssey Dubai Chocolate",      marca:"Armaf",                img:"p37_sq.jpg", precio:95000},
-  {id:38, nombre:"Odyssey Aqua Edition",         marca:"Armaf",                img:"p38_sq.jpg", precio:95000}
+  {id:1,  nombre:"Gucci Bloom",                  marca:"Gucci",                img:"p1_sq.jpg",  genero:"ella", momento:"día", desc:"Floral blanco elegante y fresco. Huele a jardín limpio, muy femenino y fácil de llevar.", precio:80000, notas:{salida:"Pera, grosella negra", corazon:"Nardo, jazmín, rosa", fondo:"Rosa, almizcle, notas verdes"}},
+  {id:2,  nombre:"Badee Al Oud Noble Blush",     marca:"Lattafa",              img:"p2_sq.jpg",  genero:"ella", momento:"noche", desc:"Dulce y cremoso con un toque de rosa y vainilla. Coqueto, cálido y perfecto para salir.", precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:140000}]},
+  {id:3,  nombre:"Hayaati Florence",             marca:"Lattafa",              img:"p3_sq.jpg",  genero:"ella", momento:"día", desc:"Floral frutal con rosa y jazmín. Dulce pero elegante, de esos que gustan a todo el mundo.", precio:100000, notas:{salida:"Bergamota, pimienta rosa", corazon:"Rosa, jazmín, peonía", fondo:"Almizcle, ámbar, notas amaderadas"}},
+  {id:4,  nombre:"Haya",                         marca:"Lattafa",              img:"p4_sq.jpg",  genero:"ella", momento:"noche", desc:"Dulce, avainillado y con un dejo de frutas. Cálido y envolvente, ideal para la noche.", precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:5,  nombre:"Sweet Tooth",                  marca:"Sabrina Carpenter",    img:"p5_sq.jpg",  genero:"ella", momento:"día", desc:"Dulce y cremoso tipo postre: caramelo, coco y vainilla. Juvenil y súper rico.", precio:120000, notas:{salida:"Frambuesa, coco, fresa", corazon:"Caramelo, nata, azúcar", fondo:"Almizcle, vainilla, sándalo"}},
+  {id:6,  nombre:"Vulcan",                       marca:"French Avenue",        img:"p6_sq.jpg",  genero:"él", momento:"noche", desc:"Amaderado y especiado con un toque dulce. Masculino, fuerte y con mucha presencia.", precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:7,  nombre:"Eclaire Pistache",             marca:"Lattafa",              img:"p7_sq.jpg",  genero:"ella", momento:"día", desc:"Pistacho con nata y vainilla. Cremoso, dulce y gourmand, como un helado elegante.", precio:120000, notas:{salida:"Pistacho, bergamota, cardamomo", corazon:"Nata, pistacho, flores blancas", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:8,  nombre:"Bleeker Street",               marca:"Bond No. 9",           img:"p8_sq.jpg",  genero:"unisex", momento:"todo", desc:"Fresco, limpio y un poco sofisticado. Té, cuero suave y maderas: huele a persona arreglada.", precio:180000, notas:{salida:"Bergamota, pimienta, cardamomo", corazon:"Té, cuero, jazmín", fondo:"Almizcle, ámbar, maderas"}},
+  {id:9,  nombre:"Ariana Grande",                marca:"Ariana Grande",        img:"p9_sq.jpg",  genero:"ella", momento:"día", desc:"Frutal y floral con frambuesa y vainilla. Dulce, coqueto y muy juvenil.", precio:90000, notas:{salida:"Frambuesa, pera, bergamota", corazon:"Nardo, rosa, jazmín", fondo:"Almizcle, vainilla, sándalo"}},
+  {id:10, nombre:"Le Male",                      marca:"Jean Paul Gaultier",   img:"p10_sq.jpg", genero:"él", momento:"noche", desc:"Lavanda con vainilla y canela. Clásico masculino, limpio y con un dulce muy rico.", precio:95000, notas:{salida:"Lavanda, menta, bergamota", corazon:"Canela, azahar, salvia", fondo:"Vainilla, haba tonka, ámbar"}},
+  {id:11, nombre:"L'Eau d'Issey Pour Homme",     marca:"Issey Miyake",         img:"p11_sq.jpg", genero:"él", momento:"día", desc:"Cítrico y fresco, con un toque de agua y madera. Ligero, ideal para el día y el calor.", precio:85000, notas:{salida:"Yuzu, bergamota, limón", corazon:"Nuez moscada, canela, agua", fondo:"Vetiver, cedro, almizcle"}},
+  {id:12, nombre:"Invictus",                     marca:"Paco Rabanne",         img:"p12_sq.jpg", genero:"él", momento:"día", desc:"Fresco y marino con cítricos. Masculino, deportivo y muy fácil de usar a diario.", precio:80000, notas:{salida:"Toronja, notas marinas, mandarina", corazon:"Hoja de laurel, jazmín, notas verdes", fondo:"Ámbar gris, maderas, musgo de roble"}},
+  {id:13, nombre:"9pm Night Out",                marca:"Afnan",                img:"p13_sq.jpg", genero:"él", momento:"noche", desc:"Dulce y especiado, con un aire de fiesta. Fuerte y llamativo para la noche.", precio:85000, variantes:[{nombre:"Caja normal", precio:85000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:14, nombre:"Asad",                         marca:"Lattafa",              img:"p14_sq.jpg", genero:"él", momento:"noche", desc:"Tabaco dulce con vainilla y especias. Masculino, intenso y con mucha personalidad.", precio:90000, notas:{salida:"Piña, bergamota, pimienta negra", corazon:"Tabaco, canela, especias", fondo:"Vainilla, ámbar, maderas"}},
+  {id:15, nombre:"Mallow Madness Give Me Gourmand", marca:"Lattafa",            img:"p15_sq.jpg", genero:"ella", momento:"día", desc:"Malvavisco con nata y caramelo. Dulce, cremoso y adictivo, puro gourmand.", precio:140000, notas:{salida:"Malvavisco, bergamota", corazon:"Nata, caramelo, notas dulces", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:16, nombre:"Haya (edición rosa)",          marca:"Lattafa",              img:"p16_sq.jpg", genero:"ella", momento:"día", desc:"Floral frutal dulce con frambuesa y vainilla. Femenino, coqueto y muy agradable.", precio:90000, notas:{salida:"Frambuesa, pera, bergamota", corazon:"Nardo, jazmín, rosa", fondo:"Almizcle, ámbar, vainilla"}},
+  {id:17, nombre:"Donna Born in Roma Intense",   marca:"Valentino",            img:"p17_sq.jpg", genero:"ella", momento:"noche", desc:"Rosa con vainilla y grosella negra. Dulce, intenso y muy femenino, para la noche.", precio:140000, notas:{salida:"Grosella negra, bergamota", corazon:"Rosa, jazmín, notas florales", fondo:"Vainilla, almizcle, maderas"}},
+  {id:18, nombre:"Me Espresso",                  marca:"Sabrina Carpenter",    img:"p18_sq.jpg", genero:"ella", momento:"día", desc:"Café con nata y vainilla. Dulce, cremoso y con olor a cafetería rica.", precio:120000, notas:{salida:"Café, bergamota, pimienta rosa", corazon:"Nata, caramelo, cacao", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:19, nombre:"Berry On Top",                 marca:"Give Me Gourmand",     img:"p19_sq.jpg", genero:"ella", momento:"día", desc:"Fresa y frambuesa con caramelo. Frutal, dulce y muy juvenil.", precio:120000, notas:{salida:"Fresa, frambuesa, bergamota", corazon:"Caramelo, nata, notas dulces", fondo:"Vainilla, almizcle, azúcar"}},
+  {id:20, nombre:"Cookie Crave",                 marca:"Give Me Gourmand",     img:"p20_sq.jpg", genero:"ella", momento:"día", desc:"Galleta con chocolate y vainilla. Dulce, cálido y con olor a postre recién hecho.", precio:120000, notas:{salida:"Galleta, vainilla, caramelo", corazon:"Chocolate, nata, avellana", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:21, nombre:"Vanilla Freak",                marca:"Give Me Gourmand",     img:"p21_sq.jpg", genero:"ella", momento:"día", desc:"Vainilla pura con un toque dulce. Cremoso, suave y fácil de combinar.", precio:120000, notas:{salida:"Vainilla, bergamota", corazon:"Vainilla, caramelo, flores blancas", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:22, nombre:"Whipped Pleasure",             marca:"Give Me Gourmand",     img:"p22_sq.jpg", genero:"ella", momento:"día", desc:"Nata batida con fresa y caramelo. Dulce, cremoso y muy gourmand.", precio:120000, notas:{salida:"Nata, fresa, bergamota", corazon:"Nata batida, caramelo, vainilla", fondo:"Vainilla, almizcle, azúcar"}},
+  {id:23, nombre:"Choco Overdose",               marca:"Give Me Gourmand",     img:"p23_sq.jpg", genero:"ella", momento:"noche", desc:"Chocolate con cacao y nata. Intenso, dulce y con olor a chocolate derretido.", precio:120000, notas:{salida:"Chocolate, cacao", corazon:"Chocolate, nata, caramelo", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:25, nombre:"Island Breeze",                marca:"Armaf",                img:"p25_sq.jpg", genero:"unisex", momento:"día", desc:"Fresco y marino con frutas tropicales. Ligero, veraniego y muy refrescante.", precio:140000, notas:{salida:"Bergamota, notas marinas, cítricos", corazon:"Notas florales, frutas tropicales", fondo:"Almizcle, maderas, ámbar"}},
+  {id:26, nombre:"Island Bliss",                 marca:"Armaf",                img:"p26_sq.jpg", genero:"ella", momento:"día", desc:"Cítrico y dulce con flores blancas. Fresco, playero y agradable para el día.", precio:140000, notas:{salida:"Cítricos, notas marinas, frutas", corazon:"Flores blancas, frutas dulces", fondo:"Almizcle, vainilla, maderas"}},
+  {id:27, nombre:"Yum Yum",                      marca:"Armaf",                img:"p27_sq.jpg", genero:"ella", momento:"día", desc:"Frutal y dulce con caramelo. Juvenil, coqueto y con un toque floral.", precio:140000, notas:{salida:"Frutas dulces, bergamota", corazon:"Caramelo, nata, notas florales", fondo:"Vainilla, almizcle, ámbar"}},
+  {id:28, nombre:"Marshmallow Blush",            marca:"Paris Corner",         img:"p28_sq.jpg", genero:"ella", momento:"día", desc:"Malvavisco con frambuesa y nata. Dulce, cremoso y muy tierno.", precio:140000, notas:{salida:"Malvavisco, frambuesa", corazon:"Nata, flores blancas, caramelo", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:29, nombre:"Bon Bon",                      marca:"Armaf",                img:"p29_sq.jpg", genero:"ella", momento:"día", desc:"Fresa con caramelo y vainilla. Dulce, frutal y con olor a golosina fina.", precio:140000, notas:{salida:"Fresa, caramelo, bergamota", corazon:"Nata, vainilla, notas dulces", fondo:"Vainilla, almizcle, azúcar"}},
+  {id:30, nombre:"Odyssey Homme White Edition",  marca:"Armaf",                img:"p30_sq.jpg", genero:"él", momento:"día", desc:"Fresco y acuático con cítricos. Limpio, masculino y perfecto para el día a día.", precio:95000, notas:{salida:"Bergamota, limón, notas acuáticas", corazon:"Notas florales, especias suaves", fondo:"Almizcle, maderas, ámbar"}},
+  {id:31, nombre:"Odyssey Homme",                marca:"Armaf",                img:"p31_sq.jpg", genero:"él", momento:"todo", desc:"Especiado y amaderado con cítricos. Masculino, elegante y con carácter.", precio:95000, notas:{salida:"Bergamota, pimienta, cítricos", corazon:"Lavanda, especias, notas florales", fondo:"Ámbar, maderas, almizcle"}},
+  {id:32, nombre:"Odyssey Mandarin Sky",         marca:"Armaf",                img:"p32_sq.jpg", genero:"él", momento:"todo", desc:"Mandarina dulce con caramelo y azafrán. Cítrico, goloso y muy llamativo.", precio:95000, notas:{salida:"Mandarina, naranja, azafrán, salvia", corazon:"Caramelo, haba tonka, tagete", fondo:"Ambroxan, cedro, vetiver"}},
+  {id:33, nombre:"Odyssey Go Mango",             marca:"Armaf",                img:"p33_sq.jpg", genero:"él", momento:"día", desc:"Mango jugoso con cítricos. Frutal, tropical y alegre, ideal para el calor.", precio:95000, notas:{salida:"Mango, bergamota, cítricos", corazon:"Frutas tropicales, notas florales", fondo:"Almizcle, vainilla, maderas"}},
+  {id:34, nombre:"Odyssey Candee",               marca:"Armaf",                img:"p34_sq.jpg", genero:"ella", momento:"día", desc:"Frambuesa con caramelo y nata. Dulce, frutal y muy femenino.", precio:95000, notas:{salida:"Frambuesa, caramelo, bergamota", corazon:"Nata, flores blancas, notas dulces", fondo:"Vainilla, almizcle, azúcar"}},
+  {id:35, nombre:"Odyssey Mandarin Sky Elixir",  marca:"Armaf",                img:"p35_sq.jpg", genero:"él", momento:"noche", desc:"Mandarina con caramelo y vainilla. Más dulce e intenso que el original, para la noche.", precio:95000, notas:{salida:"Mandarina, bergamota, especias", corazon:"Caramelo, haba tonka, notas florales", fondo:"Vainilla, maderas, ámbar"}},
+  {id:36, nombre:"Odyssey Mandarin Sky Vintage", marca:"Armaf",                img:"p36_sq.jpg", genero:"él", momento:"día", desc:"Mandarina con flores blancas y vainilla. Dulce, floral y más suave que el original.", precio:95000, notas:{salida:"Mandarina, naranja, notas verdes", corazon:"Madreselva, nardo, jazmín", fondo:"Vainilla, iris, sándalo"}},
+  {id:37, nombre:"Odyssey Dubai Chocolate",      marca:"Armaf",                img:"p37_sq.jpg", genero:"unisex", momento:"noche", desc:"Chocolate con avellana y nata. Dulce, cremoso y con olor a chocolate fino.", precio:95000, notas:{salida:"Chocolate, avellana, bergamota", corazon:"Cacao, nata, caramelo", fondo:"Vainilla, almizcle, haba tonka"}},
+  {id:38, nombre:"Odyssey Aqua Edition",         marca:"Armaf",                img:"p38_sq.jpg", genero:"él", momento:"día", desc:"Fresco y acuático con cítricos. Limpio, ligero y perfecto para el día.", precio:95000, notas:{salida:"Bergamota, notas acuáticas, limón", corazon:"Notas florales, especias suaves", fondo:"Almizcle, maderas, ámbar"}}
 ];
 
 /* ─────────── de aquí en adelante no hace falta que toques nada ─────────── */
@@ -244,6 +259,7 @@ const money = n => "$" + n.toLocaleString("es-CO");
 const minPrecio = p => Math.min(...(p.variantes ? p.variantes.map(v => v.precio) : [p.precio]));
 
 let filtroMarca = "Todas";
+let filtroTipo = "Todos";
 let busqueda = "";
 
 function pintarChips(){
@@ -260,11 +276,45 @@ function pintarChips(){
   });
 }
 
+function pintarChipsTipo(){
+  const tipos = ["Todos", "Para ella", "Para él", "Día", "Noche"];
+  const cont = $("#chipsTipo");
+  cont.innerHTML = "";
+  tipos.forEach(tp => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = tp;
+    b.setAttribute("aria-pressed", tp === filtroTipo);
+    b.onclick = () => { filtroTipo = tp; pintarChipsTipo(); pintarGrid(); };
+    cont.appendChild(b);
+  });
+}
+
 function coincide(p){
   const t = busqueda.trim().toLowerCase();
   const okMarca = filtroMarca === "Todas" || p.marca === filtroMarca;
   const okTxt = !t || (p.nombre + " " + p.marca).toLowerCase().includes(t);
-  return okMarca && okTxt;
+  const g = (p.genero || "").toLowerCase();
+  const m = (p.momento || "").toLowerCase();
+  let okTipo = true;
+  if (filtroTipo === "Para ella") okTipo = g.includes("ella") || g.includes("unisex");
+  else if (filtroTipo === "Para él") okTipo = g.includes("él") || g.includes("unisex");
+  else if (filtroTipo === "Día") okTipo = m.includes("día") || m.includes("todo");
+  else if (filtroTipo === "Noche") okTipo = m.includes("noche") || m.includes("todo");
+  return okMarca && okTxt && okTipo;
+}
+
+function pills(p){
+  const out = [];
+  const g = (p.genero || "").toLowerCase();
+  const m = (p.momento || "").toLowerCase();
+  if (g.includes("ella")) out.push('<span class="tag-pill ella">Para ella</span>');
+  else if (g.includes("él")) out.push('<span class="tag-pill el">Para él</span>');
+  else if (g.includes("unisex")) out.push('<span class="tag-pill">Unisex</span>');
+  if (m.includes("noche")) out.push('<span class="tag-pill noche">Noche</span>');
+  else if (m.includes("día")) out.push('<span class="tag-pill">Día</span>');
+  else if (m.includes("todo")) out.push('<span class="tag-pill">Todo el día</span>');
+  return out.length ? `<div class="tags">${out.join("")}</div>` : "";
 }
 
 function pintarGrid(){
@@ -289,6 +339,7 @@ function pintarGrid(){
       <div class="info">
         <span class="brand">${p.marca}</span>
         <span class="name">${p.nombre}</span>
+        ${pills(p)}
         <div class="price-row">${desde}${antes}<span class="price">${money(minPrecio(p))}</span></div>
       </div>`;
     card.onclick = () => abrir(p);
@@ -306,8 +357,19 @@ function abrir(p){
   $("#sheetImg").alt = p.nombre;
   $("#sheetBrand").textContent = p.marca;
   $("#sheetName").textContent = p.nombre;
-  $("#sheetDesc").textContent = p.descripcion || "";
-  $("#sheetDesc").style.display = p.descripcion ? "" : "none";
+  $("#sheetDesc").textContent = p.desc || "";
+  $("#sheetDesc").style.display = p.desc ? "" : "none";
+  const nt = $("#notas");
+  nt.innerHTML = "";
+  if (p.notas){
+    const filas = [["s","Salida",p.notas.salida],["c","Corazón",p.notas.corazon],["f","Fondo",p.notas.fondo]];
+    filas.forEach(([cls, nivel, valor]) => {
+      if (!valor) return;
+      nt.insertAdjacentHTML("beforeend",
+        `<div class="nota ${cls}"><span class="punto"></span><div><span class="nivel">${nivel}</span><span class="valor">${valor}</span></div></div>`);
+    });
+  }
+  nt.style.display = nt.innerHTML ? "" : "none";
   const vc = $("#variants");
   vc.innerHTML = "";
   if (p.variantes){
@@ -356,6 +418,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); })
 $("#q").addEventListener("input", e => { busqueda = e.target.value; pintarGrid(); });
 
 pintarChips();
+pintarChipsTipo();
 pintarGrid();
 </script>
 </body>
