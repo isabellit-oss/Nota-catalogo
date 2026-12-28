@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NŌTA · Perfumes bajo pedido</title>
+<meta name="description" content="Catálogo de perfumes originales NŌTA. Pedidos por WhatsApp, envíos en Bogotá y Colombia.">
+<style>
+:root{
+  --bg:#FDFBF9; --ink:#1E1B1A; --ink-soft:#6B6360; --line:#EFE7E1;
+  --card:#FFFFFF; --accent:#D8A79A; --accent-ink:#8C5A4E; --radius:18px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.45;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img{display:block; max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+header.top{
+  padding:calc(28px + env(safe-area-inset-top)) 0 14px; text-align:center;
+}
+.logo{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:34px; letter-spacing:.14em; font-weight:400; margin:0;
+}
+.logo .bar{display:inline-block; position:relative}
+.logo .bar::after{content:""; position:absolute; left:1px; right:-2px; top:-.18em; height:2px; background:var(--ink)}
+.tag{
+  margin:8px 0 0; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.hero-line{margin:10px 0 0; color:var(--ink-soft); font-size:13.5px; max-width:34ch; margin-inline:auto}
+header.top{padding-bottom:8px}
+.controls{
+  position:sticky; top:0; z-index:20; background:rgba(253,251,249,.94);
+  backdrop-filter:saturate(1.4) blur(10px);
+  padding:12px 0 10px; border-bottom:1px solid var(--line);
+}
+.search{
+  display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line);
+  border-radius:999px; padding:10px 14px;
+}
+.search input{
+  border:0; outline:0; background:transparent; width:100%; font-size:16px; color:var(--ink);
+  font-family:inherit;
+}
+.search svg{flex:none; opacity:.5}
+.chips{display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+  border-radius:999px; padding:8px 14px; font-size:13px; font-family:inherit; cursor:pointer;
+  white-space:nowrap; min-height:36px;
+}
+.chip[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.count{margin:14px 2px 0; font-size:12.5px; color:var(--ink-soft)}
+.grid{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:12px 0 28px;
+}
+@media(min-width:640px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px} }
+@media(min-width:920px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px } }
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; text-align:left; cursor:pointer; font-family:inherit; color:inherit;
+  display:flex; flex-direction:column; padding:0; width:100%; transition:transform .15s ease, box-shadow .15s ease;
+}
+.card:active{transform:scale(.985)}
+@media(hover:hover){ .card:hover{box-shadow:0 8px 24px rgba(30,27,26,.08)} }
+.thumb{position:relative; aspect-ratio:1/1; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.thumb img{width:100%; height:100%; object-fit:contain; padding:10px}
+.badge{
+  position:absolute; top:10px; left:10px; background:var(--accent-ink); color:#fff;
+  font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; padding:5px 9px; border-radius:999px;
+}
+.badge.nuevo{background:#5E7C6B}
+.badge.top{background:#8A6E4B}
+.info{padding:11px 12px 13px; display:flex; flex-direction:column; gap:4px; flex:1}
+.brand{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+.name{font-family:Georgia,"Times New Roman",serif; font-size:15px; line-height:1.25; font-weight:400}
+.price-row{margin-top:auto; padding-top:8px; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
+.price{font-weight:600; font-size:14.5px}
+.price.antes{font-weight:400; font-size:12px; color:var(--ink-soft); text-decoration:line-through}
+.desde{font-size:11px; color:var(--ink-soft)}
+.empty{grid-column:1/-1; text-align:center; padding:40px 10px; color:var(--ink-soft)}
+
+/* modal */
+.overlay{
+  position:fixed; inset:0; background:rgba(30,27,26,.42); z-index:50;
+  display:none; align-items:flex-end; justify-content:center;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--bg); width:100%; max-width:520px; max-height:92vh; overflow-y:auto;
+  border-radius:22px 22px 0 0; padding:0 0 calc(18px + env(safe-area-inset-bottom));
+  animation:up .22s ease;
+}
+@media(min-width:640px){
+  .overlay{align-items:center; padding:20px}
+  .sheet{border-radius:22px}
+}
+@keyframes up{from{transform:translateY(24px); opacity:.6}to{transform:none; opacity:1}}
+.sheet-photo{background:#fff; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; position:relative}
+.sheet-photo img{width:100%; height:100%; object-fit:contain; padding:22px}
+.close{
+  position:absolute; top:12px; right:12px; width:38px; height:38px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; font-size:18px; line-height:1; cursor:pointer; color:var(--ink);
+}
+.sheet-body{padding:18px 20px 0}
+.sheet-brand{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
+.sheet-name{font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:24px; line-height:1.15; margin:6px 0 10px}
+.sheet-desc{color:var(--ink-soft); font-size:14px; margin:0 0 16px}
+.variants{display:flex; flex-direction:column; gap:8px; margin:0 0 16px}
+.variant{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  border:1px solid var(--line); background:#fff; border-radius:14px; padding:13px 14px;
+  font-family:inherit; font-size:14.5px; cursor:pointer; color:inherit; text-align:left; min-height:48px;
+}
+.variant[aria-pressed="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+.variant b{font-weight:600; white-space:nowrap}
+.sheet-price{font-size:20px; font-weight:600; margin:0 0 14px}
+.pedir{
+  display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  background:var(--ink); color:#fff; text-decoration:none; border-radius:999px;
+  padding:16px 20px; font-size:15.5px; font-weight:600; min-height:54px;
+}
+.pedir:active{opacity:.9}
+.wa-note{text-align:center; color:var(--ink-soft); font-size:12px; margin:10px 0 0}
+footer{
+  border-top:1px solid var(--line); padding:26px 0 calc(30px + env(safe-area-inset-bottom));
+  text-align:center; color:var(--ink-soft); font-size:12.5px;
+}
+footer .f-logo{font-family:Georgia,"Times New Roman",serif; letter-spacing:.16em; font-size:16px; color:var(--ink); margin-bottom:8px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 class="logo">N<span class="bar">Ō</span>TA</h1>
+  <p class="tag">Perfumes bajo pedido</p>
+  <p class="hero-line">Fragancias originales, pedidas con cariño. Envíos en Bogotá y Colombia.</p>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar perfume o marca…" aria-label="Buscar perfume o marca" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por marca"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="f-logo">NŌTA</div>
+  <p>Hecho con cariño en Bogotá 🤍</p>
+  <p>Los pedidos se confirman por WhatsApp.</p>
+  <p class="social"><a href="https://instagram.com/nota.perfumeriaycosmetica" target="_blank" rel="noopener">Instagram @nota.perfumeriaycosmetica</a> · <a href="https://tiktok.com/@nota.perfumeriaycosmetica" target="_blank" rel="noopener">TikTok @nota.perfumeriaycosmetica</a></p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet" id="sheet">
+    <div class="sheet-photo">
+      <img id="sheetImg" src="" alt="">
+      <button class="close" id="close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-brand" id="sheetBrand"></div>
+      <h2 class="sheet-name" id="sheetName"></h2>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div class="variants" id="variants"></div>
+      <p class="sheet-price" id="sheetPrice"></p>
+      <a class="pedir" id="pedir" href="#" rel="noopener">Pedir por WhatsApp</a>
+      <p class="wa-note">Te respondemos para confirmar disponibilidad y envío.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   1) TU NÚMERO DE WHATSAPP (con indicativo de país, sin + ni espacios)
+   Ejemplo Colombia: 573001234567
+   ══════════════════════════════════════════════════════════════ */
+const WHATSAPP = "573508352671"; // ← CAMBIA AQUÍ TU NÚMERO
+
+/* ══════════════════════════════════════════════════════════════
+   2) TUS PERFUMES — edita, agrega o borra los que quieras.
+   precio: número sin puntos.  precioAntes: opcional (se muestra tachado).
+   etiqueta: opcional "Oferta" | "Nuevo" | "Más vendido".
+   variantes: opcional [{nombre, precio}, …] (si la tiene, manda sobre precio).
+   ══════════════════════════════════════════════════════════════ */
+const PRODUCTOS = [
+  {id:1,  nombre:"Gucci Bloom",                  marca:"Gucci",                img:"p1_sq.jpg",  precio:80000},
+  {id:2,  nombre:"Badee Al Oud Noble Blush",     marca:"Lattafa",              img:"p2_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:140000}]},
+  {id:3,  nombre:"Hayaati Florence",             marca:"Lattafa",              img:"p3_sq.jpg",  precio:100000},
+  {id:4,  nombre:"Haya",                         marca:"Lattafa",              img:"p4_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:5,  nombre:"Sweet Tooth",                  marca:"Sabrina Carpenter",    img:"p5_sq.jpg",  precio:120000},
+  {id:6,  nombre:"Vulcan",                       marca:"French Avenue",        img:"p6_sq.jpg",  precio:90000, variantes:[{nombre:"Caja normal", precio:90000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:7,  nombre:"Eclaire Pistache",             marca:"Lattafa",              img:"p7_sq.jpg",  precio:120000},
+  {id:8,  nombre:"Bleeker Street",               marca:"Bond No. 9",           img:"p8_sq.jpg",  precio:180000},
+  {id:9,  nombre:"Ariana Grande",                marca:"Ariana Grande",        img:"p9_sq.jpg",  precio:90000},
+  {id:10, nombre:"Le Male",                      marca:"Jean Paul Gaultier",   img:"p10_sq.jpg", precio:95000},
+  {id:11, nombre:"L'Eau d'Issey Pour Homme",     marca:"Issey Miyake",         img:"p11_sq.jpg", precio:85000},
+  {id:12, nombre:"Invictus",                     marca:"Paco Rabanne",         img:"p12_sq.jpg", precio:80000},
+  {id:13, nombre:"9pm Night Out",                marca:"Afnan",                img:"p13_sq.jpg", precio:85000, variantes:[{nombre:"Caja normal", precio:85000},{nombre:"Caja de lujo", precio:150000}]},
+  {id:14, nombre:"Asad",                         marca:"Lattafa",              img:"p14_sq.jpg", precio:90000},
+  {id:15, nombre:"Mallow Madness Give Me Gourmand", marca:"Lattafa",            img:"p15_sq.jpg", precio:140000},
+  {id:16, nombre:"Haya (edición rosa)",          marca:"Lattafa",              img:"p16_sq.jpg", precio:90000},
+  {id:17, nombre:"Donna Born in Roma Intense",   marca:"Valentino",            img:"p17_sq.jpg", precio:90000}
+];
+
+/* ─────────── de aquí en adelante no hace falta que toques nada ─────────── */
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toLocaleString("es-CO");
+const minPrecio = p => Math.min(...(p.variantes ? p.variantes.map(v => v.precio) : [p.precio]));
+
+let filtroMarca = "Todas";
+let busqueda = "";
+
+function pintarChips(){
+  const marcas = ["Todas", ...new Set(PRODUCTOS.map(p => p.marca))];
+  const cont = $("#chips");
+  cont.innerHTML = "";
+  marcas.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = m;
+    b.setAttribute("aria-pressed", m === filtroMarca);
+    b.onclick = () => { filtroMarca = m; pintarChips(); pintarGrid(); };
+    cont.appendChild(b);
+  });
+}
+
+function coincide(p){
+  const t = busqueda.trim().toLowerCase();
+  const okMarca = filtroMarca === "Todas" || p.marca === filtroMarca;
+  const okTxt = !t || (p.nombre + " " + p.marca).toLowerCase().includes(t);
+  return okMarca && okTxt;
+}
+
+function pintarGrid(){
+  const grid = $("#grid");
+  const lista = PRODUCTOS.filter(coincide);
+  grid.innerHTML = "";
+  $("#count").textContent = lista.length === 1 ? "1 perfume" : lista.length + " perfumes";
+  if (!lista.length){
+    grid.innerHTML = '<p class="empty">No encontramos ese perfume 😢<br>Prueba con otra marca o revisa la escritura.</p>';
+    return;
+  }
+  lista.forEach(p => {
+    const card = document.createElement("button");
+    card.className = "card";
+    card.type = "button";
+    card.setAttribute("aria-label", p.nombre + " — " + money(minPrecio(p)));
+    const badge = p.etiqueta ? `<span class="badge ${p.etiqueta === "Nuevo" ? "nuevo" : p.etiqueta === "Más vendido" ? "top" : ""}">${p.etiqueta}</span>` : "";
+    const antes = p.precioAntes ? `<span class="price antes">${money(p.precioAntes)}</span>` : "";
+    const desde = p.variantes ? `<span class="desde">desde</span>` : "";
+    card.innerHTML = `
+      <div class="thumb">${badge}<img src="${p.img}" alt="${p.nombre}" loading="lazy"></div>
+      <div class="info">
+        <span class="brand">${p.marca}</span>
+        <span class="name">${p.nombre}</span>
+        <div class="price-row">${desde}${antes}<span class="price">${money(minPrecio(p))}</span></div>
+      </div>`;
+    card.onclick = () => abrir(p);
+    grid.appendChild(card);
+  });
+}
+
+let actual = null;
+let varianteElegida = 0;
+
+function abrir(p){
+  actual = p;
+  varianteElegida = 0;
+  $("#sheetImg").src = p.img;
+  $("#sheetImg").alt = p.nombre;
+  $("#sheetBrand").textContent = p.marca;
+  $("#sheetName").textContent = p.nombre;
+  $("#sheetDesc").textContent = p.descripcion || "";
+  $("#sheetDesc").style.display = p.descripcion ? "" : "none";
+  const vc = $("#variants");
+  vc.innerHTML = "";
+  if (p.variantes){
+    p.variantes.forEach((v, i) => {
+      const b = document.createElement("button");
+      b.className = "variant";
+      b.type = "button";
+      b.setAttribute("aria-pressed", i === 0);
+      b.innerHTML = `<span>${v.nombre}</span><b>${money(v.precio)}</b>`;
+      b.onclick = () => { varianteElegida = i; actualizarModal(); };
+      vc.appendChild(b);
+    });
+    vc.style.display = "";
+  } else {
+    vc.style.display = "none";
+  }
+  actualizarModal();
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#close").focus();
+}
+
+function actualizarModal(){
+  const p = actual;
+  if (!p) return;
+  let precio, sufijo = "";
+  if (p.variantes){
+    precio = p.variantes[varianteElegida].precio;
+    sufijo = p.variantes[varianteElegida].nombre;
+    [...$("#variants").children].forEach((b, i) => b.setAttribute("aria-pressed", i === varianteElegida));
+  } else {
+    precio = p.precio;
+  }
+  $("#sheetPrice").textContent = money(precio);
+  const msg = `Hola NŌTA 👋 quiero pedir: ${p.nombre}` + (sufijo ? ` — ${sufijo}` : "") + ` — ${money(precio)}`;
+  $("#pedir").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+}
+
+function cerrar(){
+  $("#overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+$("#close").onclick = cerrar;
+$("#overlay").addEventListener("click", e => { if (e.target === $("#overlay")) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+$("#q").addEventListener("input", e => { busqueda = e.target.value; pintarGrid(); });
+
+pintarChips();
+pintarGrid();
+</script>
+</body>
+</html>
