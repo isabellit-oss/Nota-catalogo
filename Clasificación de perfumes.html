@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clasificación de perfumes · NOTA</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #fdf6f3 0%, #f7e9e6 40%, #efe7f2 100%);
+    color:#3a2f33; padding: 48px 28px 64px; min-height:100vh;
+  }
+  .wrap { max-width: 1180px; margin:0 auto; }
+  header { text-align:center; margin-bottom: 54px; }
+  .brand { font-family:'Didot',Georgia,'Times New Roman',serif; font-size:15px; letter-spacing:8px; text-transform:uppercase; color:#b08d7a; margin-bottom:18px; }
+  h1 { font-family:'Didot',Georgia,'Times New Roman',serif; font-weight:600; font-size:clamp(38px,6vw,62px); line-height:1.05; color:#2e2427; }
+  h1 em { font-style:italic; color:#c98b8b; }
+  .sub { margin-top:14px; font-weight:300; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#8a757c; }
+  .divider { width:70px; height:1px; background:#c9a89c; margin:26px auto 0; }
+  .section { margin-bottom:52px; }
+  .sec-head { display:flex; align-items:center; gap:16px; margin-bottom:26px; }
+  .sec-head h2 { font-family:'Didot',Georgia,'Times New Roman',serif; font-size:30px; font-weight:600; letter-spacing:1px; }
+  .sec-head .line { flex:1; height:1px; background:linear-gradient(90deg,#d8bfb6,transparent); }
+  .sec-head .count { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#a08b90; font-weight:400; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .dot.h { background:#8fb4c9; } .dot.m { background:#e3a3ab; } .dot.u { background:#d4b483; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:20px; }
+  .card { background:rgba(255,255,255,0.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.9); border-radius:18px; padding:22px 18px 20px; box-shadow:0 10px 30px -18px rgba(120,90,95,0.45); display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 18px 38px -18px rgba(120,90,95,0.55); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+  .card.h::before { background:linear-gradient(90deg,#9cc2d6,#c9dbe6); }
+  .card.m::before { background:linear-gradient(90deg,#e8a9b1,#f3cfd3); }
+  .card.u::before { background:linear-gradient(90deg,#d9bb8b,#ead7b8); }
+  .photo { width:100%; height:190px; display:flex; align-items:center; justify-content:center; margin:6px 0 14px; }
+  .photo img { max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; }
+  .ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Didot',Georgia,serif; font-size:22px; letter-spacing:2px; color:#c9a89c; background:linear-gradient(160deg,#fdf3f0,#f4e6ea); border-radius:12px; border:1px dashed #e0c8c0; }
+  .name { font-family:'Didot',Georgia,'Times New Roman',serif; font-size:21px; font-weight:600; line-height:1.15; color:#2e2427; margin-bottom:10px; min-height:48px; display:flex; align-items:center; justify-content:center; }
+  .tag { font-size:11.5px; letter-spacing:1.4px; text-transform:uppercase; font-weight:500; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.9); border:1px solid rgba(180,150,140,0.35); color:#7a5f5a; }
+  .note { margin-top:10px; font-size:12.5px; font-weight:300; color:#9a858a; font-style:italic; }
+  .vibe { margin-top:12px; padding-top:11px; border-top:1px dashed rgba(180,150,140,0.4); width:100%; }
+  .occ { font-size:11.5px; font-weight:600; color:#7a5f5a; line-height:1.35; }
+  .sens { margin-top:5px; font-size:11.5px; font-weight:300; color:#9a858a; line-height:1.35; }
+  footer { text-align:center; margin-top:40px; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#b09a9e; font-weight:300; }
+  @media (max-width:520px) {
+    body { padding:34px 16px 48px; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:14px; }
+    .card { padding:18px 12px 16px; }
+    .name { font-size:18px; min-height:44px; }
+    .photo { height:150px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Nōta · Perfumería</div>
+    <h1>Clasificación <em>de perfumes</em></h1>
+    <div class="sub">Género · Familia olfativa</div>
+    <div class="divider"></div>
+  </header>
+  <div class="section">
+    <div class="sec-head">
+      <span class="dot h"></span>
+      <h2>Hombre</h2>
+      <span class="line"></span>
+      <span class="count">15 fragancias</span>
+    </div>
+    <div class="grid">
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_14.jpg" alt="L'Eau d'Issey Pour Homme Solar Lavender"></div>
+        <div class="name">L'Eau d'Issey Pour Homme Solar Lavender</div>
+        <div class="tag">Fresco aromático</div>
+        <div class="note">lavanda · cítricos · notas solares</div>
+        <div class="vibe"><div class="occ">✦ Día soleado, playa o piscina</div><div class="sens">Fresco y limpio, como recién duchado</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_12.jpg" alt="Lacoste Essential"></div>
+        <div class="name">Lacoste Essential</div>
+        <div class="tag">Fresco cítrico</div>
+        <div class="note">lima · notas verdes</div>
+        <div class="vibe"><div class="occ">✦ Día a día, universidad, oficina</div><div class="sens">Verde y vivaz, como pasto recién cortado</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_13.jpg" alt="Light Blue Pour Homme D&amp;G"></div>
+        <div class="name">Light Blue Pour Homme D&amp;G</div>
+        <div class="tag">Fresco cítrico</div>
+        <div class="note">limón · manzana · cedro</div>
+        <div class="vibe"><div class="occ">✦ Vacaciones, calor, fin de semana</div><div class="sens">Chispeante y cítrico, como limonada fría</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_11.jpg" alt="Jean Paul Gaultier Le Beau Le Parfum"></div>
+        <div class="name">Jean Paul Gaultier Le Beau Le Parfum</div>
+        <div class="tag">Dulce amaderado</div>
+        <div class="note">coco · vainilla · madera</div>
+        <div class="vibe"><div class="occ">✦ Noche de verano, salir con amigos</div><div class="sens">Dulce y cálido, como protector solar con coco</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_10.jpg" alt="Afnan Supremacy Collector's Edition"></div>
+        <div class="name">Afnan Supremacy Collector's Edition</div>
+        <div class="tag">Amaderado especiado</div>
+        <div class="note">pimienta · ámbar · maderas</div>
+        <div class="vibe"><div class="occ">✦ Eventos, noche elegante</div><div class="sens">Intenso y con carácter, como traje oscuro</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_9.jpg" alt="Odyssey Mandarin Sky (limited edition)"></div>
+        <div class="name">Odyssey Mandarin Sky (limited edition)</div>
+        <div class="tag">Cítrico dulce</div>
+        <div class="note">mandarina · especias</div>
+        <div class="vibe"><div class="occ">✦ Día casual, planes con amigos</div><div class="sens">Alegre y jugoso, como mandarina recién pelada</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_8.jpg" alt="Dior Sauvage Elixir"></div>
+        <div class="name">Dior Sauvage Elixir</div>
+        <div class="tag">Especiado amaderado</div>
+        <div class="note">canela · lavanda · sándalo</div>
+        <div class="vibe"><div class="occ">✦ Noche fría, cita, ocasión especial</div><div class="sens">Profundo y magnético, como fuego de leña</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_7.jpg" alt="Paco Rabanne 1 Million"></div>
+        <div class="name">Paco Rabanne 1 Million</div>
+        <div class="tag">Especiado amaderado</div>
+        <div class="note">canela · cuero · ámbar</div>
+        <div class="vibe"><div class="occ">✦ Fiesta, salir de noche</div><div class="sens">Atrevido y llamativo, como luces de discoteca</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_6.jpg" alt="Lacoste L.12.12 Blanc Pure"></div>
+        <div class="name">Lacoste L.12.12 Blanc Pure</div>
+        <div class="tag">Fresco limpio</div>
+        <div class="note">manzana · notas verdes</div>
+        <div class="vibe"><div class="occ">✦ Universidad, deporte, día a día</div><div class="sens">Limpio y suave, como camisa blanca recién planchada</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_5.jpg" alt="212 VIP Black NYC"></div>
+        <div class="name">212 VIP Black NYC</div>
+        <div class="tag">Dulce especiado</div>
+        <div class="note">vainilla · lavanda · cuero</div>
+        <div class="vibe"><div class="occ">✦ Fiesta, noche urbana</div><div class="sens">Dulce y seductor, como ciudad de noche</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_4.jpg" alt="Club de Nuit Intense Man"></div>
+        <div class="name">Club de Nuit Intense Man</div>
+        <div class="tag">Amaderado frutal</div>
+        <div class="note">piña · abedul · vainilla</div>
+        <div class="vibe"><div class="occ">✦ Ocasiones especiales, noche</div><div class="sens">Frutal y ahumado, como piña a la parrilla</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_3.jpg" alt="Rabanne Invictus"></div>
+        <div class="name">Rabanne Invictus</div>
+        <div class="tag">Fresco acuático</div>
+        <div class="note">pomelo · notas marinas · madera</div>
+        <div class="vibe"><div class="occ">✦ Gimnasio, playa, día activo</div><div class="sens">Fresco y energético, como olas del mar</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_2.jpg" alt="212 Men NYC"></div>
+        <div class="name">212 Men NYC</div>
+        <div class="tag">Fresco aromático</div>
+        <div class="note">lavanda · cítricos · almizcle</div>
+        <div class="vibe"><div class="occ">✦ Trabajo, día a día</div><div class="sens">Pulcro y moderno, como ciudad de día</div></div>
+      </div>
+      <div class="card h">
+        <div class="photo"><img src="p_Foto_1.jpg" alt="Afnan 9 PM Night Out"></div>
+        <div class="name">Afnan 9 PM Night Out</div>
+        <div class="tag">Oriental dulce</div>
+        <div class="note">caramelo · cardamomo · tonka</div>
+        <div class="vibe"><div class="occ">✦ Salir de noche, fiesta</div><div class="sens">Dulce y envolvente, como caramelo caliente</div></div>
+      </div>
+    </div>
+  
+      <div class="card h">
+        <div class="photo"><img src="v_Donna_Hombre.jpg" alt="Valentino Uomo Born in Roma"></div>
+        <div class="name">Valentino Uomo Born in Roma</div>
+        <div class="tag">Amaderado aromático</div>
+        <div class="note">sal · hoja de violeta · vetiver</div>
+        <div class="vibe"><div class="occ">✦ Cita, noche, ocasión especial</div><div class="sens">Elegante y fresco, como brisa de mar al atardecer</div></div>
+      </div>
+    </div>
+  <div class="section">
+    <div class="sec-head">
+      <span class="dot m"></span>
+      <h2>Mujer</h2>
+      <span class="line"></span>
+      <span class="count">17 fragancias</span>
+    </div>
+    <div class="grid">
+      <div class="card m">
+        <div class="photo"><img src="n_Foto_19.jpg.jpg" alt="Ariana Grande Cloud"></div>
+        <div class="name">Ariana Grande Cloud</div>
+        <div class="tag">Dulce cremoso</div>
+        <div class="note">coco · praliné · vainilla</div>
+        <div class="vibe"><div class="occ">✦ Día a día, planes relajados</div><div class="sens">Suave y cremoso, como nube de algodón de azúcar</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="n_Foto_18.jpg.jpg" alt="212 VIP Rosé"></div>
+        <div class="name">212 VIP Rosé</div>
+        <div class="tag">Floral frutal</div>
+        <div class="note">champán · fresa · rosa</div>
+        <div class="vibe"><div class="occ">✦ Fiesta, brunch, salir con amigas</div><div class="sens">Alegre y brillante, como copa de champán</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_17.jpg" alt="Odyssey Candee"></div>
+        <div class="name">Odyssey Candee</div>
+        <div class="tag">Dulce frutal</div>
+        <div class="note">caramelo · frutas</div>
+        <div class="vibe"><div class="occ">✦ Día casual, planes dulces</div><div class="sens">Dulce y divertido, como caramelo de feria</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="n_Foto_1.jpg" alt="Yara Candy (fucsia)"></div>
+        <div class="name">Yara Candy (fucsia)</div>
+        <div class="tag">Dulce frutal</div>
+        <div class="note">fresa · caramelo · vainilla</div>
+        <div class="vibe"><div class="occ">✦ Día a día, salir con amigos</div><div class="sens">Jugoso y coqueto, como fresa con crema</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_9.jpg" alt="Yara (rosado suave)"></div>
+        <div class="name">Yara (rosado suave)</div>
+        <div class="tag">Dulce floral</div>
+        <div class="note">vainilla · orquídea · frutas</div>
+        <div class="vibe"><div class="occ">✦ Día a día, ocasiones suaves</div><div class="sens">Cálido y femenino, como flores con vainilla</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_15.jpg" alt="Miss Dior"></div>
+        <div class="name">Miss Dior</div>
+        <div class="tag">Floral elegante</div>
+        <div class="note">rosa · peonía · almizcle</div>
+        <div class="vibe"><div class="occ">✦ Cita, eventos, ocasión elegante</div><div class="sens">Romántico y refinado, como ramo de rosas</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_14.jpg" alt="Coco Mademoiselle"></div>
+        <div class="name">Coco Mademoiselle</div>
+        <div class="tag">Floral amaderado</div>
+        <div class="note">naranja · rosa · pachulí</div>
+        <div class="vibe"><div class="occ">✦ Trabajo, eventos, noche elegante</div><div class="sens">Sofisticado y con carácter, como mujer segura</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_13.jpg" alt="Paris Hilton"></div>
+        <div class="name">Paris Hilton</div>
+        <div class="tag">Floral frutal</div>
+        <div class="note">manzana · melón · flores</div>
+        <div class="vibe"><div class="occ">✦ Día casual, universidad</div><div class="sens">Fresco y juvenil, como fruta recién cortada</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_11.jpg" alt="Omnia Crystalline (blanco)"></div>
+        <div class="name">Omnia Crystalline (blanco)</div>
+        <div class="tag">Floral fresco</div>
+        <div class="note">pera · té · notas acuáticas</div>
+        <div class="vibe"><div class="occ">✦ Día, calor, trabajo</div><div class="sens">Limpio y ligero, como té frío con pera</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_10.jpg" alt="Omnia Amethyste (morado)"></div>
+        <div class="name">Omnia Amethyste (morado)</div>
+        <div class="tag">Floral suave</div>
+        <div class="note">iris · rosa · notas verdes</div>
+        <div class="vibe"><div class="occ">✦ Día a día, planes tranquilos</div><div class="sens">Suave y delicado, como jardín al amanecer</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_12.jpg" alt="Moschino Toy 2 Bubble Gum"></div>
+        <div class="name">Moschino Toy 2 Bubble Gum</div>
+        <div class="tag">Dulce frutal</div>
+        <div class="note">chicle · frutas</div>
+        <div class="vibe"><div class="occ">✦ Día divertido, planes con amigos</div><div class="sens">Travieso y dulce, como chicle de fresa</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_8.jpg" alt="Omnia Coral"></div>
+        <div class="name">Omnia Coral</div>
+        <div class="tag">Floral frutal</div>
+        <div class="note">granada · hibisco · notas acuáticas</div>
+        <div class="vibe"><div class="occ">✦ Playa, vacaciones, día soleado</div><div class="sens">Tropical y fresco, como granada junto al mar</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_7.jpg" alt="Light Blue Dama"></div>
+        <div class="name">Light Blue Dama</div>
+        <div class="tag">Cítrico floral</div>
+        <div class="note">limón · manzana · cedro</div>
+        <div class="vibe"><div class="occ">✦ Verano, vacaciones, día a día</div><div class="sens">Chispeante y fresco, como limón en la playa</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_5.jpg" alt="Yum Yum"></div>
+        <div class="name">Yum Yum</div>
+        <div class="tag">Dulce frutal</div>
+        <div class="note">fresa · vainilla · crema</div>
+        <div class="vibe"><div class="occ">✦ Día casual, planes dulces</div><div class="sens">Goloso y cremoso, como postre de fresa</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_4.jpg" alt="Give Me Gourmand"></div>
+        <div class="name">Give Me Gourmand</div>
+        <div class="tag">Dulce gourmand</div>
+        <div class="note">malvavisco · vainilla · caramelo</div>
+        <div class="vibe"><div class="occ">✦ Noche fría, planes acogedores</div><div class="sens">Dulce y reconfortante, como malvavisco derretido</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="n_Foto_18.jpg.jpg" alt="212 Rose"></div>
+        <div class="name">212 Rose</div>
+        <div class="tag">Floral frutal</div>
+        <div class="note">champán · rosa</div>
+        <div class="vibe"><div class="occ">✦ Fiesta, salir con amigas</div><div class="sens">Femenino y divertido, como brindis con rosas</div></div>
+      </div>
+      <div class="card m">
+        <div class="photo"><img src="m_Foto_3.jpg" alt="Ilmin Il Roso"></div>
+        <div class="name">Ilmin Il Roso</div>
+        <div class="tag">Floral frutal</div>
+        <div class="note">rosa · ámbar</div>
+        <div class="vibe"><div class="occ">✦ Cita, ocasión especial</div><div class="sens">Elegante y cálido, como rosa con ámbar</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-head">
+      <span class="dot u"></span>
+      <h2>Unisex</h2>
+      <span class="line"></span>
+      <span class="count">2 fragancias</span>
+    </div>
+    <div class="grid">
+      <div class="card u">
+        <div class="photo"><img src="m_Foto_1.jpg" alt="Erba Pura"></div>
+        <div class="name">Erba Pura</div>
+        <div class="tag">Cítrico dulce</div>
+        <div class="note">naranja · vainilla</div>
+        <div class="vibe"><div class="occ">✦ Día a día, cualquier ocasión</div><div class="sens">Fresco y dulce a la vez, como naranja con vainilla</div></div>
+      </div>
+      <div class="card u">
+        <div class="photo"><img src="u_Montale_Tonka.jpg" alt="Montale Arabians Tonka"></div>
+        <div class="name">Montale Arabians Tonka</div>
+        <div class="tag">Oriental amaderado</div>
+        <div class="note">oud · tonka · azúcar</div>
+        <div class="vibe"><div class="occ">✦ Noche, ocasión especial</div><div class="sens">Intenso y exótico, como madera con azúcar</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>Nōta · Perfumería &amp; Cosmética</footer>
+</div>
+</body>
+</html>
